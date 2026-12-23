@@ -1,0 +1,50 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Next.js & build outputs
+/.next/
+/out/
+/build
+/dist
+
+# TypeScript & Next generated files
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Debug & logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Testing & coverage
+/coverage
+
+# Deployment local files
+.vercel
+
+# Local AI agent skills/config
+.agents/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.pem
+.vscode/
+.idea/
+*.swp
+*.swo
