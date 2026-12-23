@@ -10,7 +10,7 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Solicitar orçamento pelo WhatsApp"
-      className="group fixed right-5 bottom-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_28px_-4px_rgba(37,211,102,0.65)] transition-transform duration-300 hover:scale-105 hover:bg-[#1EBE5D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366] sm:right-7 sm:bottom-7"
+      className="group fixed bottom-5 left-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_28px_-4px_rgba(37,211,102,0.65)] transition-transform duration-300 hover:scale-105 hover:bg-[#1EBE5D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366] sm:bottom-7 sm:left-7"
     >
       {/* Pulse ring */}
       <span
@@ -19,7 +19,7 @@ export function WhatsAppFloat() {
       />
 
       {/* Subtle hover tooltip on desktop */}
-      <span className="pointer-events-none absolute right-16 hidden rounded-lg border border-slate-400/15 bg-[#131B2E] px-3 py-1.5 font-mono text-xs whitespace-nowrap text-[#F8FAFC] opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 sm:block">
+      <span className="pointer-events-none absolute left-16 hidden rounded-lg border border-slate-400/15 bg-[#131B2E] px-3 py-1.5 font-mono text-xs whitespace-nowrap text-[#F8FAFC] opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 sm:block">
         Falar no WhatsApp
       </span>
 
