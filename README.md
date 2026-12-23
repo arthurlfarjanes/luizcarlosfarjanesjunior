@@ -96,8 +96,10 @@ npm run build
 npm run start
 ```
 
-## Personalização de Conteúdo
+## Personalização de Conteúdo & SEO
 
 - **Textos, contatos, KPIs, serviços, experiências e formação:** centralizados em [`src/data/portfolio.ts`](src/data/portfolio.ts).
-- **Imagens e logotipo:** substituíveis em `public/imagens/` (formato WebP recomendado).
+- **SEO, Open Graph e Schema.org (JSON-LD):** centralizados em [`src/lib/seo.ts`](src/lib/seo.ts), [`src/app/robots.ts`](src/app/robots.ts), [`src/app/sitemap.ts`](src/app/sitemap.ts) e [`src/app/manifest.ts`](src/app/manifest.ts).
+- **Domínio de produção:** defina `NEXT_PUBLIC_SITE_URL` (veja `.env.example`) na plataforma de hospedagem para gerar URLs canônicas, Open Graph, `sitemap.xml` e `robots.txt` apontando para o domínio final.
+- **Imagens e logotipo:** substituíveis em `public/imagens/` (formato WebP recomendado; preview social em `public/imagens/og-image.png`).
 - **Currículo em PDF:** substituível em `public/docs/` (atualize `CONTACT.resumeUrl` em `src/data/portfolio.ts` caso mude o nome do arquivo).

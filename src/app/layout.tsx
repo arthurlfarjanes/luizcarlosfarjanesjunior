@@ -1,16 +1,61 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { buildStructuredData, SEO_CONFIG, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
+export const viewport: Viewport = {
+  themeColor: "#0B0F19",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: "Luiz Carlos Farjanes Junior | Analista de Suporte Técnico (N1/N2) & Infraestrutura de TI",
-  description:
-    "+20 anos garantindo estabilidade em redes, servidores, Active Directory e suporte corporativo para empresas privadas e setor público na Baixada Santista e remoto.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SEO_CONFIG.title,
+    template: "%s | Luiz Carlos Farjanes Junior",
+  },
+  description: SEO_CONFIG.description,
+  keywords: SEO_CONFIG.keywords,
+  authors: [{ name: "Luiz Carlos Farjanes Junior", url: SITE_URL }],
+  creator: "Luiz Carlos Farjanes Junior",
+  publisher: "Luiz Carlos Farjanes Junior",
+  category: "Technology",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "Luiz Carlos Farjanes Junior — Infraestrutura e Suporte de TI",
-    description:
-      "Consultoria e suporte técnico N1/N2, Windows Server, Active Directory, redes e hardware corporativo.",
-    locale: "pt_BR",
     type: "website",
+    locale: "pt_BR",
+    url: SITE_URL,
+    siteName: SEO_CONFIG.siteName,
+    title: SEO_CONFIG.title,
+    description: SEO_CONFIG.description,
+    images: [
+      {
+        url: SEO_CONFIG.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Luiz Carlos Farjanes Junior — Analista de Suporte Técnico (N1/N2) e Infraestrutura de TI",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SEO_CONFIG.shortTitle,
+    description: SEO_CONFIG.description,
+    images: [SEO_CONFIG.ogImage],
   },
   icons: {
     icon: [
@@ -24,6 +69,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = buildStructuredData();
+
   return (
     <html lang="pt-BR">
       <head>
@@ -32,6 +79,10 @@ export default function RootLayout({
         <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="bg-[#0B0F19] text-[#F8FAFC] antialiased selection:bg-[#06B6D4]/30">
